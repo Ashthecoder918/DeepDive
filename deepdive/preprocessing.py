@@ -1,31 +1,26 @@
 import numpy as np
+from numba import njit
 
-class label_encoder :  
+class LabelEncoder :  
     def __init__(self):
-        self.encoded_labels={}
+        self.encoded_labels=None
 
     def fit_transform(self,text_label):
-        ulabels=list(sorted(set(text_label)))
-        # print(ulabels)
-        p=0
-        n=len(ulabels)
+        ulabels=np.array(sorted(set(text_label)))
         encode_val={}
         labels=[]
-        while p<n:
-            encode_val[ulabels[p]]=p
-            p+=1
-        print(encode_val)
+        for idx,val in enumerate(ulabels):
+            encode_val[val]=idx
         for i in text_label:
             labels.append(encode_val[i])
         self.encoded_labels=encode_val
-
         return np.array(labels)
 
-class standard_scaler:
+class StandardScaler:
     def __init__(self):
         self.mean=None
         self.std=None
-
+    
     def fit_transform(self,data):
         data = np.array(data)
         self.mean=np.mean(data,axis=0)
@@ -36,7 +31,8 @@ class standard_scaler:
         data = np.array(data)
         return (data-self.mean)/self.std
 
-def _train_test_split(x,y,test_size=0.2,random_state=None):
+
+def train_test_split(x,y,test_size=0.2,random_state=None):
         # x,y=np.array(x),np.array(y)
         if random_state!=None:
             np.random.seed(random_state)

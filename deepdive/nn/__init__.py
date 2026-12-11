@@ -1,4 +1,6 @@
 from ._linear import Linear
-from ._activation import ReLU,Sigmoid
+from ._activation import ReLU,Sigmoid,Tanh,Softmax
+from ._module import Module
+from ._container import Sequential
 
-__all__=['Linear','Sigmoid','ReLU']
+__all__= ['Module','Linear','Sigmoid','ReLU','Tanh','Softmax']

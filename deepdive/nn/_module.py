@@ -1,4 +1,4 @@
-from _tensor import Parameter,Tensor
+from deepdive.tensor import Parameter,Tensor
 
 class Module:
     def __init__(self):

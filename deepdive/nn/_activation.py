@@ -6,27 +6,27 @@ class ReLU(Module):
         super().__init__()
 
     def forward(self,x):
-        return np.maximum(0,x)
+        return x.relu()
 
 class Sigmoid(Module):
     def __init__(self):
         super().__init__()
 
     def forward(self,x):
-        return (1+ np.exp(-x))**-1
+        return x.sigmoid()
 
 class LeakyReLU(Module):
     def __init__(self):
         super().__init__()
     
     def forward(self,x,alpha:float=0.01):
-        return max(-alpha*x,x)
+        return x.leakyrelu(alpha)#max(-alpha*x,x)
 
 class Tanh(Module):
     def __init__(self):
         super().__init__()
     
     def forward(self,x):
-        return (np.exp(x)-np.exp(-x))/(np.exp(x)+np.exp(-x))
+        return x.tanh()#(np.exp(x)-np.exp(-x))/(np.exp(x)+np.exp(-x))
     
 class Softmax:pass
